@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Login | Edward Academy</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #17243b;
+}
+
+header {
+    background: #102747;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h2 {
+    margin: 0;
+}
+
+.container {
+    max-width: 430px;
+    background: white;
+    margin: 45px auto;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+h2 {
+    text-align: center;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.tabs button {
+    width: 50%;
+    padding: 12px;
+    border: none;
+    background: #e8edf4;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: #102747;
+    color: white;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #ccd4df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.submit {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #c49a45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #102747;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>EDWARD ACADEMY</h2>
+    <p>Student Access Portal</p>
+</header>
+
+<div class="container">
+
+    <h2 id="formTitle">Student Login</h2>
+
+    <div class="tabs">
+        <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+        <button id="registerTab" onclick="showRegister()">Register</button>
+    </div>
+
+    <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email Address" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button class="submit" type="submit">Login to Account</button>
+    </form>
+
+    <form id="registerForm" style="display:none;">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="email" id="registerEmail" placeholder="Email Address" required>
+        <input type="password" id="registerPassword" placeholder="Create Password (at least 8 characters)" minlength="8" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" minlength="8" required>
+        <button class="submit" type="submit">Create Student Account</button>
+    </form>
+
+    <div class="message" id="message"></div>
+
+    <a href="index.html" class="back">← Back to Homepage</a>
+
+</div>
+
+<script type="module">
+
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = "https://https://pxxegkhdjaheplmmvueg.supabase.co/rest/v1/.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_60dE3WemwLwDS_lLKXYRdw_-VDsuyGm-VDsuyGm";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+window.showLogin = function() {
+    loginForm.style.display = "block";
+    registerForm.style.display = "none";
+    document.getElementById("formTitle").textContent = "Student Login";
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("registerTab").classList.remove("active");
+    message.textContent = "";
+};
+
+window.showRegister = function() {
+    loginForm.style.display = "none";
+    registerForm.style.display = "block";
+    document.getElementById("formTitle").textContent = "Create Student Account";
+    document.getElementById("registerTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+    message.textContent = "";
+};
+
+loginForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    message.textContent = "Signing in...";
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    if (data.session) {
+        window.location.href = "student.html";
+    }
+});
+
+registerForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+        message.textContent = "Passwords do not match.";
+        return;
+    }
+
+    message.textContent = "Creating your account...";
+
+    const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                full_name: name
+            },
+            emailRedirectTo: window.location.origin + "/edward-academy/student.html"
+        }
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    if (data.session) {
+        window.location.href = "student.html";
+    } else {
+        message.textContent =
+        "Registration successful! Check your email to confirm your account, then return here to log in.";
+    }
+});
+
+</script>
+
+</body>
+</html>
