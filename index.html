@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EDWARD ACADEMY | Empowering Learners Through Knowledge</title>
+
+<meta name="description" content="EDWARD ACADEMY is an educational platform dedicated to empowering learners through accessible educational resources, independent learning and academic development.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #102542;
+    --blue: #1d426b;
+    --gold: #e5ad36;
+    --white: #ffffff;
+    --light: #f4f7fb;
+    --text: #344054;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--navy);
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.login-btn {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 10px 17px;
+    border-radius: 5px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102542, #254f7c);
+    color: white;
+    text-align: center;
+    padding: 105px 7%;
+}
+
+.hero .small-title {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 17px;
+    color: #e4eaf2;
+}
+
+.hero-actions {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.88;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    color: var(--navy);
+    font-size: 31px;
+    margin-bottom: 15px;
+}
+
+.section-intro {
+    max-width: 750px;
+    text-align: center;
+    margin: 0 auto 35px;
+    color: #667085;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    margin-bottom: 18px;
+}
+
+.benefits {
+    background: var(--light);
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.benefit-card {
+    background: white;
+    padding: 27px;
+    border-radius: 9px;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.benefit-card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    font-size: 14px;
+    color: #667085;
+}
+
+.why-us {
+    text-align: center;
+}
+
+.why-us-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.why-us-content p {
+    margin-bottom: 18px;
+}
+
+.access-section {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.access-section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.access-section p {
+    max-width: 700px;
+    margin: 0 auto 25px;
+    color: #e0e7ef;
+}
+
+.founder {
+    background: var(--light);
+    text-align: center;
+}
+
+.founder-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 9px;
+}
+
+.founder-box h3 {
+    color: var(--navy);
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.founder-box p {
+    margin: 8px 0;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact-details {
+    margin-top: 20px;
+}
+
+.contact-details p {
+    margin: 12px;
+}
+
+.contact-details a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    background: #091a30;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    font-size: 13px;
+    margin: 6px;
+    color: #d2d9e3;
+}
+
+@media(max-width: 650px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        padding: 75px 6%;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        EDWARD <span>ACADEMY</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#contact">Contact</a>
+        <a href="login.html" class="login-btn">Student Login</a>
+    </nav>
+
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="small-title">
+        WELCOME TO EDWARD ACADEMY
+    </div>
+
+    <h1>
+        Empowering Learners<br>
+        Through <span>Knowledge</span>
+    </h1>
+
+    <p>
+        Education opens doors to opportunity.
+        EDWARD ACADEMY is dedicated to supporting
+        learners through accessible educational resources,
+        independent study and continuous academic development.
+    </p>
+
+    <div class="hero-actions">
+
+        <a href="login.html" class="btn btn-gold">
+            Get Started
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+            Discover Our Academy
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT US -->
+
+<section id="about">
+
+    <h2 class="section-heading">About EDWARD ACADEMY</h2>
+
+    <p class="section-intro">
+        Discover our purpose, educational commitment and vision
+        for the future of learning.
+    </p>
+
+    <div class="about-content">
+
+        <p>
+            EDWARD ACADEMY is an educational platform established
+            to make learning resources more accessible and support
+            the academic development of secondary school learners.
+        </p>
+
+        <p>
+            The platform aims to provide an organised digital
+            learning environment where students can access
+            educational materials, strengthen their understanding
+            of different subjects and develop independent
+            learning skills.
+        </p>
+
+        <p>
+            We believe that every learner deserves opportunities
+            to acquire knowledge, improve academic performance
+            and prepare for a brighter future.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- BENEFITS -->
+
+<section class="benefits" id="benefits">
+
+    <h2 class="section-heading">
+        Benefits of EDWARD ACADEMY
+    </h2>
+
+    <p class="section-intro">
+        We aim to make educational opportunities more accessible
+        and create a supportive environment for learners.
+    </p>
+
+    <div class="benefit-grid">
+
+        <div class="benefit-card">
+            <h3>1. Accessible Learning</h3>
+            <p>
+                Access educational resources through your
+                internet-connected phone, tablet or computer.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>2. Independent Study</h3>
+            <p>
+                Develop personal study habits and take greater
+                responsibility for your academic progress.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>3. Academic Improvement</h3>
+            <p>
+                Strengthen your understanding through
+                educational materials and revision resources.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>4. Organised Resources</h3>
+            <p>
+                Find educational materials organised to make
+                learning and revision easier.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>5. Examination Preparation</h3>
+            <p>
+                Prepare for examinations using available
+                revision materials and practice resources.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <h3>6. Continuous Learning</h3>
+            <p>
+                Build a habit of lifelong learning and
+                continuous personal development.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-us">
+
+    <h2 class="section-heading">
+        Why Choose EDWARD ACADEMY?
+    </h2>
+
+    <div class="why-us-content">
+
+        <p>
+            Our goal is not simply to provide educational
+            materials. We want to encourage learners to
+            become curious, responsible and independent
+            individuals who value knowledge.
+        </p>
+
+        <p>
+            Through organised educational resources and
+            a learner-focused digital environment, we aim
+            to contribute to improved access to learning
+            opportunities.
+        </p>
+
+        <p>
+            EDWARD ACADEMY welcomes learners who are
+            committed to learning, improving and achieving
+            their educational goals.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- STUDENT ACCESS -->
+
+<section class="access-section">
+
+    <h2>Ready to Begin Your Learning Journey?</h2>
+
+    <p>
+        Join EDWARD ACADEMY and explore the educational
+        opportunities available on our platform.
+        Students must register or log in before accessing
+        the learning library.
+    </p>
+
+    <a href="login.html" class="btn btn-gold">
+        Register or Login
+    </a>
+
+</section>
+
+
+<!-- FOUNDER -->
+
+<section class="founder">
+
+    <h2 class="section-heading">About the Founder</h2>
+
+    <div class="founder-box">
+
+        <h3>Edward K. Blessings</h3>
+
+        <p>
+            Founder of EDWARD ACADEMY
+        </p>
+
+        <p>
+            Committed to promoting educational access,
+            knowledge development and better learning
+            opportunities.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-heading">Contact Us</h2>
+
+    <p class="section-intro">
+        Have a question, suggestion or enquiry?
+        We would be glad to hear from you.
+    </p>
+
+    <div class="contact-details">
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:edwardblessings760@gmail.com">
+                edwardblessings760@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            <a href="tel:0996009220">
+                0996009220
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <h3>EDWARD ACADEMY</h3>
+
+    <p>Empowering Learners Through Knowledge.</p>
+
+    <p>
+        &copy; 2026 EDWARD ACADEMY.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
